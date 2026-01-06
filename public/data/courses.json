@@ -66,7 +66,7 @@
   "popularCourses": [
     {
       "id": 1,
-      "title": "Generative AI & Machine Learning Fundamentals",
+      "title": "Vikram's AI Course",
       "category": "AI & ML",
       "categoryColor": "bg-indigo-100 text-indigo-600",
       "lessons": "24 lessons",
@@ -76,19 +76,6 @@
       "students": "2.5k students",
       "image": "AI_Tutor_New_UI/Dashboard/python_for_ai_logo.png",
       "isBookmarked": true
-    },
-    {
-      "id": 2,
-      "title": "Full Stack Web Development",
-      "category": "Development",
-      "categoryColor": "bg-purple-100 text-purple-600",
-      "lessons": "36 lessons",
-      "level": "Beginner",
-      "price": "₹1299",
-      "rating": "4.9",
-      "students": "2.5k students",
-      "image": "AI_Tutor_New_UI/Dashboard/full_stack_web_dev.png",
-      "isBookmarked": false
     },
     {
       "id": 3,

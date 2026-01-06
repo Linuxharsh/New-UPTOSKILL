@@ -1,6 +1,9 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext();
+
+// Export only the hook and provider, not the context
 
 export const ThemeProvider = ({ children }) => {
   const [isDark, setIsDark] = useState(() => {

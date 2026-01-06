@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Header from '../components/Header'
 import Sidebar from '../components/Sidebar'
 import { Play, CheckCircle, Clock, Star, Bookmark } from 'lucide-react'
@@ -9,16 +9,19 @@ const CoursesPage = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [activeTab, setActiveTab] = useState('my-courses')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [exploreCourses, setExploreCourses] = useState([])
+  const [loading, setLoading] = useState(false)
   const { user } = useAuth()
 
 
   const Navigate = useNavigate()
 
-  const CoursesPage = () => {
-    const Navigate = useNavigate()
-    const [sidebarOpen, setSidebarOpen] = useState(false)
-  
-  }
+  // Filter explore courses based on search query
+  const filteredCourses = exploreCourses.filter(course =>
+    course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    course.category.toLowerCase().includes(searchQuery.toLowerCase())
+  )
 
   /* ---------------- MY COURSES DATA ---------------- */
   const mockCourses = [
@@ -66,57 +69,24 @@ const CoursesPage = () => {
     },
   ]
 
-  /* ---------------- EXPLORE COURSES DATA ---------------- */
-  const exploreCourses = [
-    {
-      id: 1,
-      title: 'React Fundamentals',
-      category: 'Development',
-      lessons: 24,
-      level: 'Intermediate',
-      students: '2.5k',
-      price: 1999,
-      rating: 4.8,
-      image:
-        'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=60',
-    },
-    {
-      id: 2,
-      title: 'Python For AI',
-      category: 'AI & ML',
-      lessons: 20,
-      level: 'Advanced',
-      students: '2.5k',
-      price: 1299,
-      rating: 4.9,
-      image:
-        'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60',
-    },
-    {
-      id: 3,
-      title: 'AI Ethics & Bias',
-      category: 'AI & ML',
-      lessons: 6,
-      level: 'Beginner',
-      students: '2.5k',
-      price: 1499,
-      rating: 4.7,
-      image:
-        'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=60',
-    },
-    {
-      id: 4,
-      title: 'Full Stack Web Development',
-      category: 'Development',
-      lessons: 36,
-      level: 'Beginner',
-      students: '2.5k',
-      price: 1299,
-      rating: 4.9,
-      image:
-        'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60',
-    },
-  ]
+  // Fetch explore courses from API
+  useEffect(() => {
+    const fetchCourses = async () => {
+      setLoading(true)
+      try {
+        const response = await fetch('/api/courses')
+        if (response.ok) {
+          const data = await response.json()
+          setExploreCourses(data)
+        }
+      } catch (error) {
+        console.error('Error fetching courses:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchCourses()
+  }, [])
 
   if (!user) {
     return (
@@ -139,6 +109,8 @@ const CoursesPage = () => {
         sidebarCollapsed={sidebarCollapsed}
         setSidebarCollapsed={setSidebarCollapsed}
         activePage="courses"
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
       />
 
       <div
@@ -248,53 +220,61 @@ const CoursesPage = () => {
 
             {/* ---------------- EXPLORE COURSES ---------------- */}
             {activeTab === 'explore' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                {exploreCourses.map(course => (
-                  <div
-                    key={course.id}
-                    className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
-                  >
-                    <div className="relative h-40">
-                      <img
-                        src={course.image}
-                        className="w-full h-full object-cover"
-                        alt={course.title}
-                      />
-                      <div className="absolute bottom-3 right-3 bg-white px-2 py-1 rounded-full text-xs font-semibold flex items-center gap-1 shadow">
-                        <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                        {course.rating}
-                      </div>
-                    </div>
-
-                    <div className="p-4 space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-xs px-3 py-1 rounded-full bg-cyan-50 text-cyan-600 font-semibold">
-                          {course.category}
-                        </span>
-                        <span className="text-xs text-slate-400">
-                          {course.students} students
-                        </span>
-                      </div>
-
-                      <h3 className="text-sm font-semibold text-slate-900">
-                        {course.title}
-                      </h3>
-
-                      <p className="text-xs text-slate-400">
-                        {course.lessons} lessons • {course.level}
-                      </p>
-
-                      <div className="flex justify-between items-center pt-2">
-                        <span className="font-bold text-slate-900">
-                          ₹{course.price}
-                        </span>
-                        <button className="w-9 h-9 rounded-full border border-cyan-400 flex items-center justify-center text-cyan-500 hover:bg-cyan-50">
-                          <Bookmark className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
+              <div>
+                {loading ? (
+                  <div className="flex justify-center py-8">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2DD4BF]"></div>
                   </div>
-                ))}
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {filteredCourses.map(course => (
+                      <div
+                        key={course.id}
+                        className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
+                      >
+                        <div className="relative h-40">
+                          <img
+                            src={course.image}
+                            className="w-full h-full object-cover"
+                            alt={course.title}
+                          />
+                          <div className="absolute bottom-3 right-3 bg-white px-2 py-1 rounded-full text-xs font-semibold flex items-center gap-1 shadow">
+                            <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+                            {course.rating}
+                          </div>
+                        </div>
+
+                        <div className="p-4 space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-xs px-3 py-1 rounded-full bg-cyan-50 text-cyan-600 font-semibold">
+                              {course.category}
+                            </span>
+                            <span className="text-xs text-slate-400">
+                              {course.students} students
+                            </span>
+                          </div>
+
+                          <h3 className="text-sm font-semibold text-slate-900">
+                            {course.title}
+                          </h3>
+
+                          <p className="text-xs text-slate-400">
+                            {course.lessons} • {course.level}
+                          </p>
+
+                          <div className="flex justify-between items-center pt-2">
+                            <span className="font-bold text-slate-900">
+                              {course.price}
+                            </span>
+                            <button className="w-9 h-9 rounded-full border border-cyan-400 flex items-center justify-center text-cyan-500 hover:bg-cyan-50">
+                              <Bookmark className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Search, Bell, Menu, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import ThemeToggle from "../components/common/ThemeToggle"; // ✅ ADDITION
 
 const Header = ({ sidebarOpen, setSidebarOpen }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -29,7 +30,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const displayName = user?.name || "Eliza Chris";
+const displayName = user?.name || user?.email?.split('@')[0] || "User";
 
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4 fixed top-0 left-0 right-0 z-50">
@@ -65,6 +66,9 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
         </div>
 
         <div className="flex items-center space-x-4">
+          {/* 🔥 UNIVERSAL THEME TOGGLE (ADDED) */}
+          <ThemeToggle />
+
           <div className="relative">
             <Bell className="w-5 h-5 text-gray-600" />
             <div className="absolute -top-1 -right-1 w-2 h-2 bg-orange-500 rounded-full" />

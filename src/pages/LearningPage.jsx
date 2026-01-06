@@ -30,6 +30,7 @@ export default function Learning() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [learningData, setLearningData] = useState(null);
   const [expandedModule, setExpandedModule] = useState("module-1");
+  const [lessonSearchQuery, setLessonSearchQuery] = useState("");
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(1);
@@ -92,8 +93,29 @@ export default function Learning() {
 
   const { modules, currentLesson } = learningData || {};
 
+  // Filter modules based on search query
+  const filteredModules = modules?.filter(module =>
+    module.lessons.some(lesson =>
+      lesson.title.toLowerCase().includes(lessonSearchQuery.toLowerCase())
+    )
+  ) || [];
+
   if (!learningData) {
     return <div>Loading...</div>;
+  }
+
+  if (!currentLesson) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex">
+        <Header sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+        <div className="ml-80 flex-1 mt-16 p-8">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">No Lessons Available</h2>
+            <p className="text-gray-600">This course currently has no lessons to display.</p>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   // Get all lessons in order
@@ -313,44 +335,47 @@ export default function Learning() {
             </button>
           </div>
 
+          {/* Search Bar */}
           <div className="mb-6">
-            {(() => {
-              const completedCount = user?.purchasedCourses?.find(course => course.courseId === parseInt(courseId))?.progress?.completedLessons?.length || 0;
-              const totalCount = allLessons.length;
-              const progressPercent = Math.min((completedCount / totalCount) * 100, 100);
-              console.log('Progress calculation:', { completedCount, totalCount, progressPercent });
-              return (
-                <>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div
-                      className="bg-blue-600 h-2 rounded-full"
-                      style={{ width: `${progressPercent}%` }}
-                    ></div>
-                  </div>
-                  <p className="text-sm text-gray-600 mt-2">{Math.round(progressPercent)}% Complete</p>
-                </>
-              );
-            })()}
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search lessons..."
+                value={lessonSearchQuery}
+                onChange={(e) => setLessonSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <svg className="absolute left-2 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
           </div>
 
-          <div className="space-y-2">
-            {modules.map((module) => (
-              <div key={module.id} className="border border-gray-200 rounded-lg">
-                <button
-                  onClick={() => toggleModule(module.id)}
-                  className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
-                >
-                  <span className="font-medium text-gray-900">{module.title}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      expandedModule === module.id ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
 
-                {expandedModule === module.id && (
-                  <div className="px-4 pb-4 space-y-2">
-                    {module.lessons.map((lesson) => (
+          <div className="space-y-2">
+            {filteredModules.map((module) => {
+              // Filter lessons within the module
+              const filteredLessons = module.lessons.filter(lesson =>
+                lesson.title.toLowerCase().includes(lessonSearchQuery.toLowerCase())
+              );
+
+              return (
+                <div key={module.id} className="border border-gray-200 rounded-lg">
+                  <button
+                    onClick={() => toggleModule(module.id)}
+                    className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
+                  >
+                    <span className="font-medium text-gray-900">{module.title}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        expandedModule === module.id ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {expandedModule === module.id && (
+                    <div className="px-4 pb-4 space-y-2">
+                      {filteredLessons.map((lesson) => (
                       <button
                         key={lesson.id}
                         onClick={() => handleLessonClick(lesson)}
@@ -373,11 +398,12 @@ export default function Learning() {
                           <Circle className="w-4 h-4 text-gray-300" />
                         )}
                       </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -388,8 +414,8 @@ export default function Learning() {
           {/* Video Player */}
           <div
             ref={playerContainerRef}
-            className="relative bg-black rounded-lg overflow-hidden"
-            style={{ aspectRatio: '16/9' }}
+            className="relative bg-black rounded-lg overflow-hidden mx-auto"
+            style={{ aspectRatio: '16/8' }}
           >
             {currentLesson?.youtubeUrl ? (
               <iframe
@@ -406,7 +432,7 @@ export default function Learning() {
                 key={currentLesson.id}
                 ref={videoRef}
                 src={currentLesson?.videoUrl}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
                 onTimeUpdate={handleProgress}
                 onLoadedMetadata={handleProgress}
                 onEnded={() => {

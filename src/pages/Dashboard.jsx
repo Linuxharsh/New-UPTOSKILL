@@ -72,7 +72,7 @@ const Dashboard = () => {
     };
 
     fetchAllData();
-  }, []); // Remove fetchUserProfile dependency to prevent re-fetching on every render
+  }, [fetchUserProfile]);
 
   // Calculate dynamic stats based on user's actual progress
   const calculateStats = () => {

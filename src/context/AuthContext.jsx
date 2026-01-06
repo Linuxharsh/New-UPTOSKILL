@@ -1,7 +1,10 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import API_BASE_URL from '../lib/api';
 
 const AuthContext = createContext();
+
+// Export only the hook and provider, not the context
 
 export const useAuth = () => {
   const context = useContext(AuthContext);

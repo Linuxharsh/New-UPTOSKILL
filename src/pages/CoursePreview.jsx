@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import { useAuth } from "../context/AuthContext";
@@ -12,6 +12,7 @@ export default function CoursePreview() {
   const [courseData, setCourseData] = useState(null);
   const [error, setError] = useState(null);
   const [isPurchasing, setIsPurchasing] = useState(false);
+  const purchaseLock = useRef(false);
 
   useEffect(() => {
     const fetchCourseData = async () => {

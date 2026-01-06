@@ -2,27 +2,27 @@
   "courses": [
     {
       "id": 1,
-      "title": "Generative AI & Machine Learning Fundamentals",
-      "subtitle": "Master ChatGPT, Midjourney, and AI automation tools for next-gen productivity",
-      "instructor": "Dr. Sarah Chen",
-      "tags": ["Bestseller", "Beginner-Friendly", "AI-Generated Content"],
-      "lastUpdated": "12/2024",
+      "title": "React fundamentals",
+      "subtitle": "Master AI concepts, Generative AI tools, and build real-world projects",
+      "instructor": "Dr. Sarah Kim",
+      "tags": ["Bestseller", "Beginner-Friendly"],
+      "lastUpdated": "11/2024",
       "language": "English",
       "subtitles": true,
-      "rating": 4.8,
-      "reviews": 12847,
+      "rating": 4.9,
+      "reviews": 15432,
       "students": 89234,
-      "duration": "15.5h",
+      "duration": "32h",
       "thumbnail": "AI_Tutor_New_UI/Course_Preview/thumbnail_img.png",
-      "price": {
-        "current": 4999,
-        "original": 7000,
-        "discount": "75% OFF - Limited Time"
+      "priceDetails": {
+        "current": 1299,
+        "original": 2299,
+        "discount": "43% OFF - Limited Time"
       },
       "countdown": {
-        "hours": 23,
-        "minutes": 45,
-        "seconds": 10
+        "hours": 24,
+        "minutes": 30,
+        "seconds": 45
       },
       "features": [
         { "icon": "AI_Tutor_New_UI/Course_Preview/lifetimeaccess_icon.svg", "text": "Lifetime access" },
@@ -90,27 +90,27 @@
     },
     {
       "id": 2,
-      "title": "Full Stack Web Development",
-      "subtitle": "Build complete web applications using React, Node.js, and modern databases",
+      "title": "Python for AI",
+      "subtitle": "Learn Python programming for AI and machine learning applications",
       "instructor": "Prof. Michael Johnson",
-      "tags": ["Popular", "Hands-On", "Job-Ready"],
-      "lastUpdated": "11/2024",
+      "tags": ["Programming", "AI"],
+      "lastUpdated": "10/2024",
       "language": "English",
       "subtitles": true,
-      "rating": 4.9,
-      "reviews": 15420,
-      "students": 75680,
-      "duration": "32h",
-      "thumbnail": "AI_Tutor_New_UI/Course_Preview/fullstack_thumbnail.png",
-      "price": {
-        "current": 1299,
-        "original": 2999,
-        "discount": "57% OFF - Limited Time"
+      "rating": 4.6,
+      "reviews": 8765,
+      "students": 54321,
+      "duration": "20h",
+      "thumbnail": "AI_Tutor_New_UI/Courses_Page/python_for_ai.png",
+      "priceDetails": {
+        "current": 999,
+        "original": 1799,
+        "discount": "44% OFF - Limited Time"
       },
       "countdown": {
         "hours": 18,
-        "minutes": 30,
-        "seconds": 45
+        "minutes": 20,
+        "seconds": 10
       },
       "features": [
         { "icon": "AI_Tutor_New_UI/Course_Preview/lifetimeaccess_icon.svg", "text": "Lifetime access" },
@@ -119,51 +119,45 @@
         { "icon": "AI_Tutor_New_UI/Course_Preview/moneyback.svg", "text": "30-day money-back guarantee" }
       ],
       "whatYouLearn": [
-        "Master HTML, CSS, and JavaScript fundamentals",
-        "Build responsive front-ends using React",
-        "Develop REST APIs with Node.js and Express",
-        "Manage data using MongoDB and PostgreSQL",
-        "Deploy full-stack apps to the cloud",
-        "Implement authentication and security"
+        "Master Python fundamentals for data science",
+        "Work with NumPy, Pandas, and Matplotlib",
+        "Implement basic ML algorithms",
+        "Build AI projects with Python",
+        "Data preprocessing and visualization"
       ],
       "curriculum": [
         {
-          "title": "Module 1: Front-End Foundations",
-          "goal": "Build beautiful, responsive user interfaces.",
+          "title": "Module 1: Python Basics",
+          "goal": "Learn Python programming fundamentals.",
           "topics": [
-            "HTML5 & CSS3 basics",
-            "Responsive layouts with Flexbox & Grid",
-            "JavaScript ES6+ fundamentals",
-            "DOM Manipulation & Event Handling"
+            "Variables, data types, and operators",
+            "Control structures and loops",
+            "Functions and modules",
+            "File handling"
           ],
-          "activities": [
-            "Build a personal portfolio website",
-            "Interactive landing page project"
-          ]
+          "activities": ["Write basic Python scripts", "Solve coding problems"]
         },
         {
-          "title": "Module 2: React Framework",
-          "goal": "Create dynamic front-ends using modern React tools.",
+          "title": "Module 2: Data Science Libraries",
+          "goal": "Master essential data science libraries.",
           "topics": [
-            "React Components and Hooks",
-            "State and Props management",
-            "Routing and Navigation",
-            "React Context and Redux Toolkit"
+            "NumPy for numerical computing",
+            "Pandas for data manipulation",
+            "Matplotlib and Seaborn for visualization"
           ],
-          "tools": ["React DevTools", "Vite", "Redux Toolkit"],
-          "activity": "Develop an e-commerce frontend"
+          "tools": ["Jupyter Notebook", "Anaconda"],
+          "assignment": "Analyze a dataset using Pandas"
         },
         {
-          "title": "Module 3: Back-End & Database",
-          "goal": "Build secure and scalable server-side applications.",
+          "title": "Module 3: Machine Learning with Python",
+          "goal": "Implement ML algorithms in Python.",
           "topics": [
-            "Node.js and Express Basics",
-            "REST API Development",
-            "Database Integration (MongoDB & PostgreSQL)",
-            "Authentication with JWT"
+            "Scikit-learn basics",
+            "Supervised learning algorithms",
+            "Model evaluation and validation"
           ],
-          "tools": ["Postman", "MongoDB Compass", "Railway.app"],
-          "assignment": "Build a full-stack CRUD application"
+          "tools": ["Scikit-learn", "Jupyter"],
+          "activity": "Build a classification model"
         }
       ]
     },
